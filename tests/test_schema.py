@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from importlib.resources import files
 from pathlib import Path
 
 from jsonschema import Draft7Validator
@@ -9,7 +10,13 @@ from typer.testing import CliRunner
 from attack_generator.cli import app
 
 BASE = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = BASE / "schemas" / "attackmap.schema.json"
+# The schema ships INSIDE the package (declared as package-data), so resolve it
+# through the installed package rather than a repo-root path. This mirrors
+# cli._schema_validator and keeps the test correct whether attack_generator is run
+# from a source checkout or pip-installed into site-packages.
+SCHEMA_PATH = Path(str(files("attack_generator").joinpath("schemas", "attackmap.schema.json")))
+# Examples are repo-only fixtures (not shipped in the package), so they stay
+# relative to the checkout root.
 EXAMPLE_PATH = BASE / "examples" / "basic_injection_spray.json"
 
 
