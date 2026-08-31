@@ -52,12 +52,6 @@
         "name": "ALLOWLIST",
         "type": "string",
         "tooltip": "Comma-separated list of allowed domains"
-      },
-      {
-        "label": "Debug Mode",
-        "name": "DEBUG",
-        "type": "boolean",
-        "default_value": false
       }
     ]
   },
@@ -119,7 +113,7 @@
         "type": "number",
         "unit": "rps",
         "source": { "kind": "prometheus", "metric": "attack_rps" },
-        "success_checkable": true
+        "success_checkable": false
       }
     ],
     "default_playbook": {
@@ -127,7 +121,7 @@
         {
           "id": "mitigation_fired",
           "name": "WAF blocked or challenged at least one request",
-          "check": { "source": "report", "field": "responses.by_code.403", "op": ">=", "value": 1 }
+          "check": { "source": "report", "field": "responses.blocked", "op": ">=", "value": 1 }
         },
         {
           "id": "meaningful_mitigation",
@@ -185,7 +179,7 @@
       },
       {
         "title": "Rate Control",
-        "fields": ["QPS", "CONCURRENCY", "DEBUG"]
+        "fields": ["QPS", "CONCURRENCY"]
       }
     ]
   }
